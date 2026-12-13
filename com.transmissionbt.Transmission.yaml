@@ -17,6 +17,10 @@ finish-args:
   - --socket=pulseaudio
   # Transmission hasn't been adapted to use portals to open `.torrent`s and read/write downloads
   - --filesystem=home
+  # The torrent could be downloaded on a SD card
+  - --filesystem=/media
+  # The torrent could be installled on a secondary drive
+  - --filesystem=/mnt
   # to show a bubble when a transfer is complete
   - --talk-name=org.freedesktop.Notifications
   # to support opening torrent files by URI
@@ -38,11 +42,8 @@ modules:
   # Gtk + C++ related
   - gtkmm.json
 
-  # TODO Why is it required?
+  # Required by: transmission sound effect. ding!. GNOME runtime no longer provides the libcanberra module, but KDE does.
   - shared-modules/libcanberra/libcanberra.json
-
-  # Required by: sound-theme-freedesktop. Also fixes: `sound-theme-freedesktop: intltool is too old`
-  - shared-modules/intltool/intltool-0.51.json
 
   # Required by: transmission sound effect. ding!
   - name: sound-theme-freedesktop
@@ -50,6 +51,10 @@ modules:
       - type: archive
         url: http://people.freedesktop.org/~mccann/dist/sound-theme-freedesktop-0.8.tar.bz2
         sha256: cb518b20eef05ec2e82dda1fa89a292c1760dc023aba91b8aa69bafac85e8a14
+    modules:
+      # Required by: sound-theme-freedesktop. Also fixes: `sound-theme-freedesktop: intltool is too old`
+      - shared-modules/intltool/intltool-0.51.json
+
 
   # Required by: transmission
   - name: libevent
